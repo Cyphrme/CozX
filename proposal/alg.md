@@ -1,9 +1,9 @@
-# Future Signing Alg Considerations for Coze
+# Future Signing Alg Considerations for Coz
 
 
-# Adding an Algorithm To Coze Requirements
-- The algorithm must be widely adopted to be included in Coze.  
-  - Less adopted, less mature may be included in CozeX.  
+# Adding an Algorithm To Coz Requirements
+- The algorithm must be widely adopted to be included in Coz.  
+  - Less adopted, less mature may be included in CozX.  
 - The Go standard library should implement the algorithm primitive.
 - Signing algorithms must define a partner hashing algorithm.
 - Define values for "meta" variables.  For example:
@@ -22,14 +22,14 @@
     SigSize: 64
     SigSize64: 86
 
-- Coze prohibits signature malleability.
+- Coz prohibits signature malleability.
   - A signature must only have a single valid form.  All other forms must be
     invalid.  See "low-S" documentation.  
-- x must be derivable from d.  
-  - Consider using a seed as `d` if this is not possible out-of-the-box.  
+- pub must be derivable from prv.  
+  - Consider using a seed as `prv` if this is not possible out-of-the-box.  
 	- Look at Ed25519 `sss` vs seed as an example where this is addressed.  
 - Primitive Testing suit.
-- Adding the algorithm to Coze's existing tests where appropriate.  
+- Adding the algorithm to Coz's existing tests where appropriate.  
 
 Also ideal:
 - Define a deterministic key generation method from a seed.
@@ -43,23 +43,23 @@ Also ideal:
  -- ECDH
  - Post Quantum
 
- # Note on why Coze uses `tmb` instead of `x`
+ # Note on why Coz uses `tmb` instead of `pub`
 	
 From the main specification README:
 
->Coze places no limit on public key size which may be large. For example,
+>Coz places no limit on public key size which may be large. For example,
 GeMSS128 public keys are 352,188 bytes, compared to Ed25519's 32 bytes.  Using
-`tmb` instead of `x` generalizes Coze for present and future algorithm use.
-Additionally, `x` may be cryptographically significant for key security while
+`tmb` instead of `pub` generalizes Coz for present and future algorithm use.
+Additionally, `pub` may be cryptographically significant for key security while
 `tmb` is not.
 
 
 
 # Post Quantum
 
- Public key size (x) comparisons.  Sizes are in bytes, security is in bits.  
+ Public key size (pub) comparisons.  Sizes are in bytes, security is in bits.  
 
-| alg         | x size      | d size    | sig size | security |
+| alg         | pub size      | prv size    | sig size | security |
 | ----------- | ----------- | --------- | -------- | -------- |
 | ES256       | 64          | 32        | 64       | 128      |
 | Ed25519     | 32          | 32        | 64       | 128      |
@@ -89,7 +89,7 @@ NIST finalists: https://www.nist.gov/news-events/news/2022/07/nist-announces-fir
 For comparison with the broken Rainbow:
 (Breaking Rainbow takes a weekend on a laptop: https://research.ibm.com/blog/breaking-rainbow-quantum-safe)
 (Rainbow:   https://www.pqcrainbow.org/)
-| alg         | x size      | d size    | sig size | security |
+| alg         | pub size      | prv size    | sig size | security |
 | ----------- | ----------- | --------- | -------- | -------- |
 | RainbowI    | 161,600     | 103,648   | 66       | 128      |
 | RainbowIII  | 861,400     | 611,300   | 164      | 192      |

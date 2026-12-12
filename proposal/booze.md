@@ -1,13 +1,13 @@
 # Booze
 **B**inary **O**riented C**oze**
 
-Booze is the binary equivalent to Coze.  Booze is designed to work with Coze.  
+Booze is the binary equivalent to Coz.  Booze is designed to work with Coz.  
 
 We're not too serious about doing this, but this thought experiment is great for
 informing future designs and gives a baseline of what an efficient binary form
 would be. 
 
-Our thesis with Coze has been from the beginning that a well constructed, human
+Our thesis with Coz has been from the beginning that a well constructed, human
 readable form will be close to the efficiency of a binary form.
 
 
@@ -15,7 +15,7 @@ readable form will be close to the efficiency of a binary form.
 - Base64 values are 33% larger than the binary form.  
 - JSON does not have a binary type.  
     - Binary values, encoded as b64ut, are typed as string in JSON.
-		- Only Coze defined fields can definitively have a type, 
+		- Only Coz defined fields can definitively have a type, 
 - Outside of binary values, a binary representation is slightly more efficient
   than JSON. 
 - Overall, Booze messages should be smaller for storage and transport.
@@ -51,32 +51,32 @@ We have not considered Protobuf, gRPC, msgpack yet.  We're proceeding with CBOR
 since it's the current thing to use.  
 
 
-# Booze/Coze data types
-Like Coze, all Booze fields are optional, but implementations may be
+# Booze/Coz data types
+Like Coz, all Booze fields are optional, but implementations may be
 incompatible is missing standard fields.
 
-All fields from Coze carry over except Booze does not have a `cad`, `czd`, or
-`tmb`.  Like Coze, btm does not need to be signed, but is typically included in
+All fields from Coz carry over except Booze does not have a `cad`, `czd`, or
+`tmb`.  Like Coz, btm does not need to be signed, but is typically included in
 a booze map to simplify parsing and ensure messages are inter-system compatible.  
 
 ## All Booze fields
-`alg`, `iat`, `tmb`, `typ`, `rvk`, `kid`, `d`, `x`, `pay`, `key`, `can`, `sig`,
+`alg`, `now`, `tmb`, `typ`, `rvk`, `tag`, `prv`, `pub`, `pay`, `key`, `can`, `sig`,
 `btm`, `bca`, and `bcz`
 
-Note that when a Coze is available or constructable, there is nothing stopping
+Note that when a Coz is available or constructable, there is nothing stopping
 Booze from calculating `cad`, `czd`, and `tmb`, although they may not be useful
 if strictly working with binary.  
 
 
 
 # Booze
-Coze example message
+Coz example message
 ```json
 {
 	"pay": {
 		"msg": "Coze Rocks",
 		"alg": "ES256",
-		"iat": 1623132000,
+		"now": 1623132000,
 		"tmb": "cLj8vsYtMBwYkzoFVZHBZo6SNL8wSdCIjCKAwXNuhOk",
 		"typ": "cyphr.me/msg"
 	},
@@ -91,7 +91,7 @@ Booze JSON equivalent
 	"pay": {
 		"msg": "Coze Rocks",
 		"alg": "ES256",
-		"iat": 1623132000,
+		"now": 1623132000,
 		"btm": "cLj8vsYtMBwYkzoFVZHBZo6SNL8wSdCIjCKAwXNuhOk",
 		"typ": "cyphr.me/msg"
 	},
@@ -116,7 +116,7 @@ A2                                      # map(5) // TODO fix A2
       4553323536                        # "ES256"
 
 
-// iat
+// now
    63                                   # text(3)
       616C67                            # "alg"
    63                                   # text(3) // TODO fix for int
@@ -127,7 +127,7 @@ A2                                      # map(5) // TODO fix A2
    02 40                                # binary(64)
 
 
-# New Fields in addition to existing Coze fields
+# New Fields in addition to existing Coz fields
 
 `btm`, `bca`, and `bcz` are the binary equivalents to `tmb`, `cad`, and `czd` respectively
 
@@ -137,9 +137,9 @@ A2                                      # map(5) // TODO fix A2
 
 
 # btm
-The example README.me Coze key in thumbprint canonical form: 
+The example README.me Coz key in thumbprint canonical form: 
 ```
-{ "alg":"ES256", "x": "2nTOaFVm2QLxmUO_SjgyscVHBtvHEfo2rq65MvgNRjORojq39Haq9rXNxvXxwba_Xj0F5vZibJR3isBdOWbo5g"}
+{ "alg":"ES256", "pub": "2nTOaFVm2QLxmUO_SjgyscVHBtvHEfo2rq65MvgNRjORojq39Haq9rXNxvXxwba_Xj0F5vZibJR3isBdOWbo5g"}
 ```
 
 Converted to CBOR.  Values represented in Hex.  
@@ -187,8 +187,8 @@ https://github.com/ugorji/go (We can't find documentation for the CBOR functiona
 
 
 # Why not COSE?  
-COSE is based on JOSE.  JOSE is very differnt than Coze.  It made a lot of
-decision that we would not have made.  Coze is smaller, more efficient, more
+COSE is based on JOSE.  JOSE is very differnt than Coz.  It made a lot of
+decision that we would not have made.  Coz is smaller, more efficient, more
 expressive, and we consider it to be a better overall designed.  
 
 

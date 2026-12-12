@@ -1,10 +1,10 @@
-# Coze and HTTP Cookies and HTTP Headers
+# Coz and HTTP Cookies and HTTP Headers
 
-When using Coze with HTTP cookies, Coze messages should be minified.  For
+When using Coz with HTTP cookies, Coz messages should be minified.  For
 example, we've encountered no issues using the first example as a cookie:
 
 ```
-token={"pay":{"msg": "Coze Rocks","alg":"ES256","iat":1623132000,"tmb":"cLj8vsYtMBwYkzoFVZHBZo6SNL8wSdCIjCKAwXNuhOk","typ":"cyphr.me/msg"},"sig":"Jl8Kt4nznAf0LGgO5yn_9HkGdY3ulvjg-NyRGzlmJzhncbTkFFn9jrwIwGoRAQYhjc88wmwFNH5u_rO56USo_w"}; Path=/;  Secure; Max-Age=999999999; SameSite=None
+token={"pay":{"msg": "Coze Rocks","alg":"ES256","now":1623132000,"tmb":"cLj8vsYtMBwYkzoFVZHBZo6SNL8wSdCIjCKAwXNuhOk","typ":"cyphr.me/msg"},"sig":"Jl8Kt4nznAf0LGgO5yn_9HkGdY3ulvjg-NyRGzlmJzhncbTkFFn9jrwIwGoRAQYhjc88wmwFNH5u_rO56USo_w"}; Path=/;  Secure; Max-Age=999999999; SameSite=None
 ```
 
 See https://www.rfc-editor.org/rfc/rfc7230#section-3.2.6
@@ -43,7 +43,7 @@ Which is perfectly acceptable.
 ## Assuming some JSON characters `whitespace DQUOTE` and `;` may not be sufficiently escaped.
 
 Since the cookie payload is likely to be in control of the web application, the
-application should elect to not construct Coze messages that:
+application should elect to not construct Coz messages that:
 
 1. Use the characters ";". 
 2. End strings in whitespace, as that would result in whitespace double quote.  
@@ -63,7 +63,7 @@ Simply encapsulate the JSON in HTTP's `quoted-string` format.  This maintains
 human readability with minimal overhead.  
 
 ```HTTP
-token="{\"pay\":{\"msg\": \"Coze Rocks\",\"alg\":\"ES256\",\"iat\":1623132000,\"tmb\":\"cLj8vsYtMBwYkzoFVZHBZo6SNL8wSdCIjCKAwXNuhOk\",\"typ\":\"cyphr.me/msg\"},\"sig\":\"Jl8Kt4nznAf0LGgO5yn_9HkGdY3ulvjg-NyRGzlmJzhncbTkFFn9jrwIwGoRAQYhjc88wmwFNH5u_rO56USo_w\"}"; Path=/;  Secure; Max-Age=999999999; SameSite=None
+token="{\"pay\":{\"msg\": \"Coze Rocks\",\"alg\":\"ES256\",\"now\":1623132000,\"tmb\":\"cLj8vsYtMBwYkzoFVZHBZo6SNL8wSdCIjCKAwXNuhOk\",\"typ\":\"cyphr.me/msg\"},\"sig\":\"Jl8Kt4nznAf0LGgO5yn_9HkGdY3ulvjg-NyRGzlmJzhncbTkFFn9jrwIwGoRAQYhjc88wmwFNH5u_rO56USo_w\"}"; Path=/;  Secure; Max-Age=999999999; SameSite=None
 ```
 
 The original string is **228** characters.  With quote escaping, it's **254**,
@@ -78,10 +78,10 @@ suggest one of the following strategies:
    safety concern for payloads.  
 	- Many JSON APIs already use post.  
 	- There are also the JSON MIME type for content: `application/json`
-2. URL Base64 encode the any Coze messages.  
+2. URL Base64 encode the any Coz messages.  
 	- This has the disadvantage of requiring special encoding, ballooning payload
   sizes, and increasing complexity, but it has the advantage guaranteeing
-  safety.  Since Coze messages are already small, this isn't too much of a
+  safety.  Since Coz messages are already small, this isn't too much of a
   penalty.  
 3. URL Encode your payloads.  
 	- This is not only ugly, but may cause further compatibility issues with other

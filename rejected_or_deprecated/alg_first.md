@@ -9,17 +9,17 @@ useful for other situations.
 # "Alg First" 
 ## Problem Concerning Long Messages
 
-*Coze wasn't designed for long messages*, but this proposal considers solutions
+*Coz wasn't designed for long messages*, but this proposal considers solutions
 accommodating efficient processing of long messages.
 
 In order to hash `pay`, `alg` must be parsed before hashing.  As soon as `alg`
 is known hashing `pay` can begin.  It's beneficial to have `alg`, and sometimes
-the standard fields ["iat", "tmb", "typ"] as soon as possible for long messages.
+the standard fields ["now", "tmb", "typ"] as soon as possible for long messages.
 For short messages this isn't really relevant.  
 
 
 ## Background
-Coze is ASCII and Unicode sorted.  The following is valid JSON demonstration of
+Coz is ASCII and Unicode sorted.  The following is valid JSON demonstration of
 correct sorting.
 
 ```json
@@ -38,14 +38,14 @@ correct sorting.
 0. Do nothing. (Leave it alone.)
 1. Sort "alg" first all the time.
 2. A flag for "alg" sorted first.
-3. "!" or "space" characters prepended to Coze standard fields. e.g. " alg".  No
+3. "!" or "space" characters prepended to Coz standard fields. e.g. " alg".  No
    repeat.
 4. "" an alias for `alg`. 
 5. Repeat sorted first `alg` in `pay`, (e.g. " alg" and "alg") 
-6. Repeat `alg` in `coze`. (`alg` in `coze` alone isn't considered a viable option
+6. Repeat `alg` in `coz`. (`alg` in `coz` alone isn't considered a viable option
    since it wouldn't be signed)
 7. Use "pay" for payload. 
-	a. pay in `coze` 
+	a. pay in `coz` 
 	b. pay in `pay`
 8. Use `"~"` for payload.  (Last ASCII character)
 
@@ -65,7 +65,7 @@ correct sorting.
 # Conclusion:
  Option 8 appears best.  
 
- No change to Coze.  
+ No change to Coz.  
 
 
 ## Example Solution (tilde encapsulated payload):
@@ -73,7 +73,7 @@ correct sorting.
 ```json
  "pay": {
   "alg": "ES256",
-  "iat": 1623132000,
+  "now": 1623132000,
   "tmb": "0148F4CD9093C9CBE3E8BF78D3E6C9B824F11DD2F29E2B1A630DD1CE1E176CDD",
   "typ": "cyphr.me/msg/create",
   "~": {
