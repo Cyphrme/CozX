@@ -1,5 +1,5 @@
 # Signature Malleability
-Coze requires non-malleable signature schemes because `sig` and `czd` are used
+Coz requires non-malleable signature schemes because `sig` and `czd` are used
 as identifiers.  Signatures must not be mutatable by third parties. Prohibiting
 signature malleability makes `czd` useful in preventing replay attacks and helps
 prevent applications from making other bad assumptions.
@@ -13,7 +13,7 @@ considered best practice.
 [Modern Ed25519](https://www.rfc-editor.org/rfc/rfc8032#section-8.4) already
 makes a malleability prohibition. However, be aware that some older and RFC
 non-compliant libraries do not implement this prohibition.  Ed libraries should
-be tested for low-S when implementing Coze to make sure they are RFC compliant.  
+be tested for low-S when implementing Coz to make sure they are RFC compliant.  
 
 For ECDSA, the "low-S" rule must be implemented over most existing libraries.
 Bitcoin and Ethereum have both implemented the "low-S" rule and Paul's
@@ -30,7 +30,7 @@ signature the value of `czd` is changed so it accepts the second message as a
 new sign in request.  The third party is now also logged into example.com using
 a valid message.  
 
-Coze prevents this scenario by requiring signatures to be non-malleable which
+Coz prevents this scenario by requiring signatures to be non-malleable which
 makes `czd` useful in identify previously processed messages.  Third parties
 cannot mutate an existing signature to another valid form.  
 
@@ -38,7 +38,7 @@ cannot mutate an existing signature to another valid form.
 ### Future considerations
 If for some reason a future algorithm cannot make a no malleability guarantee,
 the suggestion is to leave `sig` and `czd` empty and populate a new fields
-in `coze` specially designated for malleable signatures.  However, this is
+in `coz` specially designated for malleable signatures.  However, this is
 expected to be unlikely, and we'd most likely advocate for non-adoption of such
 standard.  
 
@@ -66,9 +66,9 @@ func Example_GenHighSCoze() {
 
 		ls, _ := IsLowS(goEcdsa, s)
 		if !ls {
-			fmt.Printf("High-S coze: %s\n", cz)
+			fmt.Printf("High-S coz: %s\n", cz)
 		}
-		fmt.Printf("Low-S coze: %s\n", cz)
+		fmt.Printf("Low-S coz: %s\n", cz)
 	}
 	// Output:
 }

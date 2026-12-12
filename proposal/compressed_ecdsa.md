@@ -1,9 +1,9 @@
 # Proposal: Consider using compressed ECDSA
 Compressed ECDSA would decrease public key.
 
-This is also an excellent issue for Coze to address because it would force Coze
+This is also an excellent issue for Coz to address because it would force Coz
 to develop expectations when there's multiple key representations. This is
-significant for `tmb`.  (Already assume that Coze has a single canonical form
+significant for `tmb`.  (Already assume that Coz has a single canonical form
 that's used to generate `tmb`.)
 
 ## Background
@@ -36,14 +36,14 @@ https://www.rfc-editor.org/rfc/rfc7518#section-6.2.1.1
 
 # Thumbprint considerations
 
-Thumbprints should continue being produced as they currently are, e.g. "x":"x
+Thumbprints should continue being produced as they currently are, e.g. "pub":"x
 concated y"
 
-This allow Coze to support systems that do not support compression, for whatever
+This allow Coz to support systems that do not support compression, for whatever
 reason.  
 
 # Support
-Coze should support 
+Coz should support 
 
 1. No SEC compression awareness (known by length, xsize).  
 2. Two modes of short SEC compression (02, 03) (Known by (xsize/2) + 1 )
@@ -53,7 +53,7 @@ Coze should support
 # Example
 Using the example key: 
 
-    "x":"2nTOaFVm2QLxmUO_SjgyscVHBtvHEfo2rq65MvgNRjORojq39Haq9rXNxvXxwba_Xj0F5vZibJR3isBdOWbo5g"
+    "pub":"2nTOaFVm2QLxmUO_SjgyscVHBtvHEfo2rq65MvgNRjORojq39Haq9rXNxvXxwba_Xj0F5vZibJR3isBdOWbo5g"
 
 x and y:
 
@@ -73,11 +73,11 @@ The full resulting key:
 ```json
 {
 	"alg":"ES256",
-	"iat":1623132000,
-	"kid":"Zami's Majuscule Key.",
-	"d":"bNstg4_H3m3SlROufwRSEgibLrBuRq9114OvdapcpVA",
+	"now":1623132000,
+	"tag":"Zami's Majuscule Key.",
+	"prv":"bNstg4_H3m3SlROufwRSEgibLrBuRq9114OvdapcpVA",
 	"tmb":"cLj8vsYtMBwYkzoFVZHBZo6SNL8wSdCIjCKAwXNuhOk",
-	"x":"Atp0zmhVZtkC8ZlDv0o4MrHFRwbbxxH6Nq6uuTL4DUYz"
+	"pub":"Atp0zmhVZtkC8ZlDv0o4MrHFRwbbxxH6Nq6uuTL4DUYz"
 }
 ```
 

@@ -1,23 +1,23 @@
-# Coze Vs "x".  
-Why not use "x" over Coze?
+# Coz Vs "x".  
+Why not use "x" over Coz?
 
 # See the [presentation](https://docs.google.com/presentation/d/1bVojfkDs7K9hRwjr8zMW-AoHv5yAZjKL9Z3Bicz5Too)
 
-# Coze Vs "X" Disclaimer
+# Coz Vs "X" Disclaimer
 We respect the various projects in the space.  Other projects have noble goals
 and we're thankful they exists.  It's not cool to trash someone else's work.
 Authors have worked hard to bring value, frequently for free, to
 everyone.  
 
-We also think it's important to give specific reason why Coze's design is
+We also think it's important to give specific reason why Coz's design is
 different from other projects.  In this document, we attempt to give specific
-reasons why Coze was needed.  
+reasons why Coz was needed.  
 
 
 ## signify (OpenBSD):
 We love signify and think it's awesome.  
 
-It wasn't the right fit for what we use Coze for because:
+It wasn't the right fit for what we use Coz for because:
  - Not JSON.  
  - No browser implementations. 
  - No algorithm agility.  
@@ -44,7 +44,7 @@ Random blog: https://www.agwa.name/blog/post/ssh_signatures#comment-32383
 
 ## Other ssh
 SSH's fingerprint is the hash of the base64 _ub64t_ (not +b64ut) encoding of the
-public key.  This is very close to the way Coze generates `tmb`, and the
+public key.  This is very close to the way Coz generates `tmb`, and the
 pre-digest message includes the b64ut value.  
 
 
@@ -55,8 +55,8 @@ https://blog.cryptographyengineering.com/2014/08/13/whats-matter-with-pgp
 The PGP Problem - https://latacora.micro.blog/2019/07/16/the-pgp-problem.html
 
 
-# Coze vs JOSE
-See the [Coze vs JOSE presentation](https://docs.google.com/presentation/d/1bVojfkDs7K9hRwjr8zMW-AoHv5yAZjKL9Z3Bicz5Too/edit#slide=id.g121f82e33f2_0_119).  
+# Coz vs JOSE
+See the [Coz vs JOSE presentation](https://docs.google.com/presentation/d/1bVojfkDs7K9hRwjr8zMW-AoHv5yAZjKL9Z3Bicz5Too/edit#slide=id.g121f82e33f2_0_119).  
 
 We have a lot of respect for JOSE.  We think its goals are noble
 and we're glad it exists.  
@@ -112,31 +112,31 @@ Great question!  I'm the co-author.  I'll put on my salesman ballcap:
 
 
 
-[← Back to Blog Home](/md/p0MEG9noH2YLgjIGgd2ch_1kWa-5Vb0v64EdtIWw_eQ) ![Coze
+[← Back to Blog Home](/md/p0MEG9noH2YLgjIGgd2ch_1kWa-5Vb0v64EdtIWw_eQ) ![Coz
 vs.
 JOSE](https://cyphr.me/api/v1/b/file/cXVpMioLYtEfhsHxLcfN4aCmfIn8XLz6KBxOXi-8r-E)
 
-# Coze Vs. JOSE
+# Coz Vs. JOSE
 
-We get asked a lot, how does [Coze](https://github.com/Cyphrme/Coze) compare to
+We get asked a lot, how does [Coz](https://github.com/Cyphrme/Coz) compare to
 [JOSE](https://datatracker.ietf.org/doc/html/rfc7515)?  
 
-![Coze is a cryptographic JSON messaging
+![Coz is a cryptographic JSON messaging
 specification](https://cyphr.me/api/v1/b/file/PYWFU4P7Is_ccWCZYMVOyPmqGx_cXh7nBfhBP2ShbFw)
 
-Coze is a cryptographic JSON messaging specification.  It is open source (BSD 3)
+Coz is a cryptographic JSON messaging specification.  It is open source (BSD 3)
 and has a [reference implementation is written in
-Go](https://github.com/Cyphrme/Coze) along with [a Javascript
+Go](https://github.com/Cyphrme/Coz) along with [a Javascript
 implementation](https://github.com/Cyphrme/CozeJS) a [CLI
-library](https://github.com/Cyphrme/CozeCLI), and an awesome [online
+library](https://github.com/Cyphrme/CozCLI), and an awesome [online
 tool](https://cyphr.me/coze).
 
 
-##### Coze is simple
-![Coze is
+##### Coz is simple
+![Coz is
 simple](https://cyphr.me/api/v1/b/file/SDidVm2TpKJ--6--glRM361ehiloB9hy5mELO70YFLo)
 
-### How Coze Started
+### How Coz Started
 When we first started, we knew we needed a dependable cryptographic framework
 for Cyphr.me which as it is deeply dependent on cryptography. We needed a
 standardized way to reference messages, replay attack prevention, signature
@@ -163,32 +163,32 @@ on Jun 8, 2021, which is 30 years and one day after the initial release of PGP
 Zimmermann](https://www.netguru.com/blog/the-crypto-wars.-meet-philip-zimmermann-the-next-hidden-hero).  
 
 ![Example
-Coze](https://cyphr.me/api/v1/b/file/AL0OfgodqHg6ZDiV-cQRwRceIbNq5ARlu5G9RtaqbNw)
+Coz](https://cyphr.me/api/v1/b/file/AL0OfgodqHg6ZDiV-cQRwRceIbNq5ARlu5G9RtaqbNw)
 
-Coze, compared to JOSE, made design changes that focus on a simplified
+Coz, compared to JOSE, made design changes that focus on a simplified
 specification that's easy for application deployment.  We'll focus on larger
 concerns while omitting the smaller technical differences.  Sometimes people are
 unaware of JOSE and know of the more specific JWT, but the following applies to
-"Coze Vs. JWT" as well.  
+"Coz Vs. JWT" as well.  
 
-The both Coze and JOSE share:
+The both Coz and JOSE share:
 
 - Both permit several cipher suits ("algs") and easily supports new standards.
-  (ES244, ES256, ES384, ES512, Ed25519, Ed25519ph)
+  (ES224, ES256, ES384, ES512, ES256k, Ed25519, Ed25519ph, Ed448, Ed448ph)
 - Both use at least some JSON in their construction.  
-- Coze and JOSE (the later RFC 7638) both define programmatic references for
-  keys.  Keys are probably where Coze and JOSE are the most similar.  
+- Coz and JOSE (the later RFC 7638) both define programmatic references for
+  keys.  Keys are probably where Coz and JOSE are the most similar.  
 
-## Coze
+## Coz
 
 - Is JSON.
-- Coze messages are smaller than JWT's. 
-- The Coze specification is much smaller than JOSE or JWT.  
+- Coz messages are smaller than JWT's. 
+- The Coz specification is much smaller than JOSE or JWT.  
 - Prohibits signature malleability.
 - Prohibits base 64 malleability.
 - Prohibits JSON duplicate fields which alleviates a category of security
   concern.
-- Coze provides built-in replay protection using `czd`.
+- Coz provides built-in replay protection using `czd`.
 - Does not suffer from re-encode ballooning.
 - Has a feature complete online tool. 
 - Provides a reference implementation.
@@ -236,20 +236,20 @@ smaller.](https://cyphr.me/api/v1/b/file/pxf8yOsYU8pvY9a8TkM4GugqVFaEVCfwWyZtCjs
 readable](https://cyphr.me/api/v1/b/file/Rt5Blv7JhcaFef86Y0JOVVQeVyZX1WC8sJUfwrH8Ros)
 
 
-Overall, we're very please with Coze, and use it heavily throughout Cyphr.me. We
+Overall, we're very please with Coz, and use it heavily throughout Cyphr.me. We
 hope the open source community finds it useful, or in the very least as an
-example pushing progress forward.  Coze glady accepts contributors on the
-existing [Go](https://github.com/Cyphrme/Coze) or
-[Javascript](https://github.com/Cyphrme/CozeJS) implementation.  The Coze
+example pushing progress forward.  Coz glady accepts contributors on the
+existing [Go](https://github.com/Cyphrme/Coz) or
+[Javascript](https://github.com/Cyphrme/CozeJS) implementation.  The Coz
 project would also be thrilled to have implementation in other languages, such
 as Python, Rust, and PHP.  
 
-We're planning future posts comparing to Coze other specifications (ssh, SSHSIG,
+We're planning future posts comparing to Coz other specifications (ssh, SSHSIG,
 signify, pgp, PEM, the rest of JOSE (JWK, JWS) PASETO, PASERK, Bitcoin,
 Ethereum), but until then see the
-[coze_vs.md](https://github.com/Cyphrme/CozeX/blob/master/coze_vs.md) document.  
+[coze_vs.md](https://github.com/Cyphrme/CozX/blob/master/coze_vs.md) document.  
 
-We hope you enjoy Coze!
+We hope you enjoy Coz!
 
 [← Back to Blog Home](/md/p0MEG9noH2YLgjIGgd2ch_1kWa-5Vb0v64EdtIWw_eQ)
 
@@ -262,7 +262,7 @@ We hope you enjoy Coze!
 
 
 
-### Key Differentiators from JOSE to Coze.
+### Key Differentiators from JOSE to Coz.
 - Canonicalization is used in JOSE, but it's only applied narrowly to
   thumbprints.  JWS and JWTs can be out of order and not canonicalized.  
 		-The JWT MUST conform to either the [JWS] or [JWE] specification.  Note that
@@ -270,33 +270,33 @@ We hope you enjoy Coze!
 		canonicalization need be performed before encoding. [...] [A]pplication[s]
 		may need to define a convention for the canonical case [...] if more than
 		one party might need to produce the same value so that they can be compared.
-	- Coze uses the generalized "Canonical Hash" (CH) to thumbprint any JSON
+	- Coz uses the generalized "Canonical Hash" (CH) to thumbprint any JSON
   object or binary blob, including keys and messages.  
-- Instead of "claims" inside of "payload" which is separate from head, Coze puts
+- Instead of "claims" inside of "payload" which is separate from head, Coz puts
   everything in pay. 
-- Coze provides replay protection using `czd` while JOSE requires places the
+- Coz provides replay protection using `czd` while JOSE requires places the
   burden of defining  unique message identifiers onto applications.  This also
   means various systems are not out-of-the-box compatible.  See
   https://www.rfc-editor.org/rfc/rfc7515#section-10.10
 
 
-## Coze key vs JWK
-A Coze key is like a JOSE JWK, but it differs in a few significant ways. 
+## Coz key vs JWK
+A Coz key is like a JOSE JWK, but it differs in a few significant ways. 
  
-Coze:
-1. "iat" (issued at) is suggested for messages and keys. 
-2. "tmb" may be included in the Coze key.  "tmb" is deterministic digest from
+Coz:
+1. "now" (issued at) is suggested for messages and keys. 
+2. "tmb" may be included in the Coz key.  "tmb" is deterministic digest from
    the key's canonical form and uses the hashing algorithm specified by `alg`. 
   - For JOSE, ["Selection of Hash
     Function"](https://tools.ietf.org/html/rfc7638#section-3.4) isn't well
-    defined.  Coze explicitly defines how this is done. 
-3. The Coze key thumbprint canon is {"alg","x"}.  
+    defined.  Coz explicitly defines how this is done. 
+3. The Coz key thumbprint canon is ["alg","pub"].  
 4. "alg" (algorithm) is required and must refer to a specific cryptographic
   algorithm.  "alg" should be descriptive of any parameter information needed
   about the key's signing algorithm.  For example, for an ecdsa key, "alg"
   should be descriptive of the type of signing algorithm (ECDSA), the curve
   (P-256), and the hash (SHA-256), which "ES256" is fully descriptive. 
-  - Coze does not allow keys to interchange signing or key parameters by
+  - Coz does not allow keys to interchange signing or key parameters by
     designed.  For example, a key designed to be used with ES256 must only ever
     use the same ES256 parameters (such as the curve, hashing algo/design,
     ect...) and only ever be used with ES256 signatures. 
@@ -307,29 +307,29 @@ Coze:
   -  In JOSE, instead of "EC" for the value of "kty" for ECDSA or ES256, the value of
     "kty" could have been "ECDSA" and then "ES256" for alg. JOSE could have even
     included "kta" for "key type algorithm" and set that to ES256 if saw
-    conflict in reusing "alg". For Coze we saw no conflict in using "alg" for
+    conflict in reusing "alg". For Coz we saw no conflict in using "alg" for
 		keys as well, and makes the standard simpler, more descriptive, more
     consistent, and easier to understand.  
-6. "kid" ("Key ID") is an optional human readable label for the key.  "kid" must
+6. "tag" ("Key ID") is an optional human readable label for the key.  "tag" must
    not be used for anything programmatic. 
  - JOSE says that "kid" "is a hint indicating which key was used".  What is the
-   key hint?  `tmb` is better explicitly structured.  This is why Coze specifies
+   key hint?  `tmb` is better explicitly structured.  This is why Coz specifies
    `tmb` , which is explicitly structured and used to identify the key used for
-   singing.  Since `kid` isn't ideal for programmatic function, we use it as
+   singing.  Since `tag` isn't ideal for programmatic function, we use it as
    human readable key labeling. 
 7. "use" and "key_ops" are redundant.  "usages" (which is used by
-   Javascript implementations) and "key_ops" are both absent in Coze. 
-8. For Coze, "Ed25519" and "Ed448" is an algorithm ("alg"). An example of a
+   Javascript implementations) and "key_ops" are both absent in Coz. 
+8. For Coz, "Ed25519" and "Ed448" is an algorithm ("alg"). An example of a
    curve would be "Curve25519".  In JOSE, `crv` is "Ed25519" and is combined
 	 with a key type of OKP.
 	 (https://datatracker.ietf.org/doc/html/rfc8037#appendix-A.3)
-		- For Coze, Ed25519 is instantiated with specific key parameters, for
+		- For Coz, Ed25519 is instantiated with specific key parameters, for
    example, "Ed25519" has the hashing algorithm SHA-512. "Ed25519" is a
    sufficient identifier for both the key and the signing algorithm. 
 
  
  
-## Coze key and Javascript's JWK implementation. 
+## Coz key and Javascript's JWK implementation. 
 Note on Javascript's Subtle.Crypto
  
 ## usages != use != key_opts  
@@ -404,24 +404,24 @@ for more notes on efficient encoding methods.
 # PASETO
 I'm not up-to-date with current PASETO (I dug originally into v1 but I
 understand that it has been deprecated), but it seems to look about the same.
-Coze has very different design ideals than PASETO.  PASETO is a whole other
+Coz has very different design ideals than PASETO.  PASETO is a whole other
 rabbit hole.  
 
-Overall, Coze is more generalized than PASETO.  PASETO was written as response
-to JWT while Coze is more like JOSE (minus the encryption).  
+Overall, Coz is more generalized than PASETO.  PASETO was written as response
+to JWT while Coz is more like JOSE (minus the encryption).  
 
 
 There are a lot of differences between the
 two.  Putting my salesman ballcap on:
 
-Coze
+Coz
 
 - Is JSON.
 - Prohibits signature malleability.
 - Prohibits base 64 malleability.
 - Prohibits JSON duplicate fields which alleviates a category of security concern.
 - Does not suffer from re-encode ballooning.
-- Permits several cipher suits ("algs") and easily supports new standards.  (Currently ES244, ES256, ES384, ES512, Ed25519, Ed25519ph)
+- Permits several cipher suits ("algs") and easily supports new standards.  (Currently ES224, ES256, ES384, ES512, ES256k, Ed25519, Ed25519ph, Ed448, Ed448ph)
 - Easy to use online tools.  https://cyphr.me/coze
 
 
@@ -441,7 +441,7 @@ PASETO
 
 I'd love to see an online signing tool for PASETO, but none appear to exist (2023/07/11).  It would make playing around with it much easier.  Googling "online paseto tool" returns no results.
 
-Philosophically, both Coze and PASETO saw insufficiencies with JWT and JOSE or
+Philosophically, both Coz and PASETO saw insufficiencies with JWT and JOSE or
 had different design goals with available specification.  Each took much
 different approaches in solving those issues.  
 
@@ -455,10 +455,10 @@ PASERK is a good example why PASETO isn't enough and is probably undersized, and
 PASETO should have broadened its considerations.  (Note that "v1"/"v2" are
 deprecated)
 
-Coze saw the problems with JOSE and sought to rigidly/strictly define semantics
+Coz saw the problems with JOSE and sought to rigidly/strictly define semantics
 (base 64 encoding, signature malleability, defined references) but permits a
 general design that was easily extendable and anticipates future progress.
-Coze's philosophy is more "We want to do many things, so the spec must carefully
+Coz's philosophy is more "We want to do many things, so the spec must carefully
 define a few generic components that can be used for many different purposes".  
 
 
@@ -468,18 +468,18 @@ define a few generic components that can be used for many different purposes".
 
 Also note:
 -PASETO's signing step is not JSON aware.  (Consequently, this leads to re-encode ballooning and the duplicate JSON field issue).  
-- Coze does not define encryption methods as Coze's focus is signing, not encryption (this may change in the future).  PASETO has two modes, signing (called "public") and encryption (called "local").
+- Coz does not define encryption methods as Coz's focus is signing, not encryption (this may change in the future).  PASETO has two modes, signing (called "public") and encryption (called "local").
 - PASETO payloads are JSON, and the resulting token is base64.  Any base64 encoded values in the JSON payload is re-encoded for the resulting token which results in re-encoding ballooning.
 - PASERK is an extension to PASETO that provides key-wrapping and serialization, but importantly serving as a standardized means for identifying which key was used to sign messages.  
-   - We see no reason for PASERK to have a `sid` and `pid`, let alone additionally `lid` and `kid`, All four of these fields are replaced by the Coze `tmb`.  
-- PASERK has four key identifier fields: `sid` `pid`; `lid` and `kid`.  All four of these fields are replaced in Coze by just `tmb`.  
+   - We see no reason for PASERK to have a `sid` and `pid`, let alone additionally `lid` and `kid`, All four of these fields are replaced by the Coz `tmb`.  
+- PASERK has four key identifier fields: `sid` `pid`; `lid` and `kid`.  All four of these fields are replaced in Coz by just `tmb`.  
 
-Coze Uses digests heavily in the design. PASETO uses digests less and doesn't have a defined equivalent to `cad` and `czd`.
+Coz Uses digests heavily in the design. PASETO uses digests less and doesn't have a defined equivalent to `cad` and `czd`.
 - PASETO doesn't always use digests as references and may use the public key directly as a reference.  
-- Coze focuses on signing JSON for any application.  This includes session tokens.  PASETO focuses on security tokens.  
+- Coz focuses on signing JSON for any application.  This includes session tokens.  PASETO focuses on security tokens.  
 
 
-Both Coze and PASETO use base 64 for encoding binary values, but Coze uses a more strictly defined b64ut.
+Both Coz and PASETO use base 64 for encoding binary values, but Coz uses a more strictly defined b64ut.
 
 
 
@@ -499,5 +499,5 @@ See
 https://www.grc.com/sqrl/sqrl.htm
 
 SQRL (Secure Quick Reliable Login) is an authentication library targeting user
-login.  Coze is a cryptographic JSON messaging specification that authentication
+login.  Coz is a cryptographic JSON messaging specification that authentication
 can be built on top of (See Cyphrpass).  

@@ -1,7 +1,7 @@
-https://github.com/Cyphrme/CozeX/issues/2
+https://github.com/Cyphrme/CozX/issues/2
 
-Coze Proposals can be found at CozeX:
-https://github.com/Cyphrme/CozeX
+Coz Proposals can be found at CozX:
+https://github.com/Cyphrme/CozX
 
 Work in progress. This is a dumping ground for design changes that would require
 a major version increment reasonable things to do while making such a large
@@ -9,7 +9,7 @@ change.  Some of the following will be somewhat difficult to implement and
 required significant changes.
 
 # Action Summary for Coz
-Coze is currently at v0.0.9, so this would be version 1.0.0. These are the
+Coz is currently at v0.0.9, so this would be version 1.0.0. These are the
 changes we're currently in favor of implementing all at once for the major
 version.
 
@@ -39,8 +39,8 @@ Explicitly add in Spec Alg section: Coz assumes `pub` can be deterministically d
 
 
 ## ✅ Cleanup Items
- - Add ES256K (secp256k1) Support to Coze
-   https://github.com/Cyphrme/CozeX/issues/6
+ - Add ES256K (secp256k1) Support to Coz
+   https://github.com/Cyphrme/CozX/issues/6
 
 
 
@@ -52,7 +52,7 @@ fight with the world's most valuable startup.  It also avoids confusion with
 "Cose", the binary cryptographic format. There doesn't appear to be any Unix
 naming conflict.
 
-`coz` is also three letters, like all other Coze standard fields. `coze` is
+`coz` is also three letters, like all other Coz standard fields. `coze` is
 currently the only four letter label.
 
 There is the question of pronunciation.  "Co-z" ("cozy"), two syllables, is
@@ -112,8 +112,8 @@ Cons:
    to leave the checking up to individual applications. 
 
 ❌ Also consider `mdg` or `msgd`
-https://github.com/Cyphrme/CozeX/blob/master/proposal/msg_msgd_sigd.md Ideally,
-Coze should have a reference for msgs.  This is a pretty big use case for Coze,
+https://github.com/Cyphrme/CozX/blob/master/rejected_or_deprecated/msg_msgd_sigd.md Ideally,
+Coz should have a reference for msgs.  This is a pretty big use case for Coz,
 but that proposal sucks, dig vs mdg.  These might be confusing for developers,
 so we need good reason to have both.  Otherwise it's bloat.  Currently,
 overwhelmingly favor just `dig` with type denoting what `dig` is.  The only
@@ -134,7 +134,7 @@ Messages may still be stored in-band, but `dig` should match the message's
 content, especially if `msg` is used as the message's identifier. 
 
 The implementation options are to add `dig` as a standard field or to suggest
-this as best practice in the main Coze README.  We favor the former (with of
+this as best practice in the main Coz README.  We favor the former (with of
 course examples in the README).
 
 Cons:
@@ -189,11 +189,11 @@ to:
 
 Add this to the spec:
 ## Revoke
-A Coz key may be revoked by signing a coze containing the field `rvk` with an
+A Coz key may be revoked by signing a coz containing the field `rvk` with an
 integer value greater than `0`. The integer value `1` is suitable to denote
 revocation and the current Unix timestamp is the suggested value. 
 
-`rvk` and `iat` must be a positive integer less than 2^53 – 1
+`rvk` and `now` must be a positive integer less than 2^53 – 1
 (9,007,199,254,740,991), which is the integer precision limit specified by
 IEEE754 minus one. Revoke checks must error if `rvk` is not an integer or larger
 than 2^53 - 1.
@@ -249,7 +249,7 @@ IEEE754 minus one. Verification, signing, and revoke checks must error if `now`
 or `rvk` is not an integer or larger than 2^53 - 1.
 
 Make sure max value is being enforced in implementations. See
-https://github.com/Cyphrme/Coze/issues/14#issuecomment-1498487320
+https://github.com/Cyphrme/Coz/issues/14#issuecomment-1498487320
 
 
 
@@ -292,11 +292,11 @@ project, but other similar projects.
     for private.  Coz removes the public component.
 	  - Some primitives do this for optimization.  Consider something for these
 	    algs. 
-- Coze abstractly decouples hashing from digital signing, but then tightly
+- Coz abstractly decouples hashing from digital signing, but then tightly
   couples them for `alg` usage. (Better define what a "specific algorithm" is.
 - Messages are always hashed before signing, regardless of primitive's desires
-  (Ed25519 being an example, Ed25519ph does it the way Coze does it.)
-  - If a primitive wants the whole message instead of a digest as output, Coze
+  (Ed25519 being an example, Ed25519ph does it the way Coz does it.)
+  - If a primitive wants the whole message instead of a digest as output, Coz
 	says, "No" and still feeds a digest. - Only one public key (currently `x`) may
 	be derivable from a private key (currently `d`)
 - Clean up ECDSA ES256 ES384 and ES512 assumptions.  For example, Coz is
@@ -334,8 +334,8 @@ never use the character `:`.
 
 
 
-## ✅ Coze's `pub` is derived from `prv` assumption
-Coze assumes that `pub` is derived from `prv`.  In all Coze supported signing
+## ✅ Coz's `pub` is derived from `prv` assumption
+Coz assumes that `pub` is derived from `prv`.  In all Coz supported signing
 algorithms (ES224, ES256, ES384, ES512, Ed25519, Ed25519ph) `pub` is directly
 related to `prv` and so assumption is valid.  We plan on keeping this assumption
 in place when supporting future algorithms.  A consequence of this assumption is
@@ -359,19 +359,19 @@ more ideal.  When using seed for the value of "the private key", x is derivable.
 SSS may be cached, and seed is stored as the "private key".In that case `prv`
 and `pub` are generated at the same time from a single seed, but later the
 relationship between the two isn't knowable without both fields or a signature.
-In Coze, "d" is the RFC's seed and sss is recomputed when needed.
+In Coz, "d" is the RFC's seed and sss is recomputed when needed.
 
 We would argue that if there is such a case in the future, instead of using
-algorithm recommended values for "the private key", Coze can define a "fully
+algorithm recommended values for "the private key", Coz can define a "fully
 validated seed as d" so the assumption `x` is related to `d` can remain in
 place.  Non-seed private components can be serialized to the end of `d`. 
 
 Breaking the `x` is derivable from `d` assumption would require a change to Go
-Coze functions `calcX` and `Correct()` and would likely require concatenation of
+Coz functions `calcX` and `Correct()` and would likely require concatenation of
 private components into `d`.  Adding new key fields for private components is
 not desirable and makes the logic handling private component more difficult. If
 caching of private components is needed, those components should be appended to
-`d` and an concatenation method defined by Coze.  
+`d` and an concatenation method defined by Coz.  
 
 Coz assumes `pub` can be deterministically derived from `prv` for all supported
 algorithms. Private keys are treated as canonical seeds or normalized inputs
@@ -397,7 +397,7 @@ generate private keys in the first place.
 {
 	"alg":"seed",
 	"hsh": "SHA-256",
-	"iat":1623132000,
+	"now":1623132000,
 	"tag":"Zami's Seed Demo",
 	"prv":"4q8wm5GwUpYPkdL9vxx9dxVGPbwOW86flaRDnWbt4dQ",
 }
@@ -409,7 +409,7 @@ checksums and integrity checking.
 ```json
 {
 	"alg":"seed",
-	"iat":1623132000,
+	"now":1623132000,
 	"tag":"Zami's Seed Demo",
 	"prv":"4q8wm5GwUpYPkdL9vxx9dxVGPbwOW86flaRDnWbt4dQ",
 	"hsh": "SHA-256",
@@ -424,7 +424,7 @@ for other algorithms, the "seed" value may differ from the value of `prv` which 
 ```json
 {
 	"alg":"Ed25519",
-	"iat":1623132000,
+	"now":1623132000,
 	"tag":"Zami's Ed Seed Demo",
 	"prv":"4q8wm5GwUpYPkdL9vxx9dxVGPbwOW86flaRDnWbt4dQ",
 	"pub":"c9aq5dR9qzf88BXylozrgDa6aJzI60XhjW8tvFId1nM",
@@ -434,7 +434,7 @@ for other algorithms, the "seed" value may differ from the value of `prv` which 
 
 Cyphr.me has created a novel datastructure, the Digest Tree (DT), a reverse
 Merkle tree, that's useful for seeds. https://github.com/Cyphrme/Tree (TODO
-publish paper on the datastructure)  Coze could suggest this datastructure as
+publish paper on the datastructure)  Coz could suggest this datastructure as
 the default derivation method.
 
 Considerations:
@@ -511,13 +511,13 @@ keys/sigs are large, there's little Coz can do about it. For:
 For example, Ed25519 can have a seed or a private key.  There's reasons to store
 values when recomputation is expressive or impossible. 
 
-Right now Coze has just worked out, but there's no such guarantee into the
+Right now Coz has just worked out, but there's no such guarantee into the
 future. 
 
 
 ## ❌ Rejected: Reconsider unsigned `alg` and `tmb`
 (✅  But provide guidance on the risks involved)
-https://github.com/Cyphrme/CozeX/blob/master/proposal/unsigned_alg_tmb.md
+https://github.com/Cyphrme/CozX/blob/master/rejected_or_deprecated/unsigned_alg_tmb.md
 
 ## Rationale for Rejection: 
 As all Coz fields are already optional, there's nothing stopping an application
@@ -536,7 +536,7 @@ must be preexisting trust somewhere in the stack.**  Key trust must be
 preestablished or transport trusted.  Key trust must be preestablished or
 transport trusted.  
 
-If a coze is transported outside of a secure transport and a key isn't trusted,
+If a coz is transported outside of a secure transport and a key isn't trusted,
 the integrity check itself is much less meaningful as it can be potentially
 forged; it certainly shouldn't be considered secure. Signed/unsigned doesn't
 change this. Nothing stops an attacker from using another key, a weaker key,
@@ -544,26 +544,26 @@ changing the message with another digest, other other similar attacks.
 
 Unsigned `alg` and `tmb` also add to Coz's logical checking.  "Does it exist
 here, or here?" Then it needs a new datastructure for unsigned vs signed. That's
-too much complication.  That should be pushed off to applications, not to Coze.
+too much complication.  That should be pushed off to applications, not to Coz.
 
-Coze should provide guidance and warnings if developers decide to do something
+Coz should provide guidance and warnings if developers decide to do something
 like this.  Unsigned can be a huge foot gun, but there's nothing we can do to
 stop applications from doing it anyway.
 
 ## Problems with unsigned:
 1. Algorithm confusion
 2. Algorithm downgrade
- -  "alg:none" - (Coze doesn't do this already.)
+ -  "alg:none" - (Coz doesn't do this already.)
 3. Key confusion.
 4. Injection
    - Arbitrary file (reading files that should be accessible (local files)),
      database injection.
    - Yes, this isn't directly a Coz issue, but it is something Coz should still
      think about.
-5. Additional, potentially confusing logic bloating Coze.
+5. Additional, potentially confusing logic bloating Coz.
 
 Unsigned doesn't change these concerns:
-1. Key trust must be preestablished or a coze's transport must be secure.
+1. Key trust must be preestablished or a coz's transport must be secure.
    Preestablished trust must already exist somewhere in the stack.
 
 
@@ -597,4 +597,4 @@ Options listed
   - Large binary payloads are already discouraged.
 
 See also
-https://github.com/Cyphrme/CozeX/blob/master/proposal/self_describing_ecoding_escaping.md
+https://github.com/Cyphrme/CozX/blob/master/proposal/serialization_truncation_checksum_seed_self_describing.md#self-describing-text-encoding

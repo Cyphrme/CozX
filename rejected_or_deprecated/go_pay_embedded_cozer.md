@@ -5,8 +5,8 @@
 Problems with this design:
 - Cannot embed Pay directly into structs in Go, which is ugly.   
 	- {Foo:bar, Pay: Pay{...}}
-- JSON tags have to be correct on Coze types, e.g. `Alg` vs `alg`
-	- Burdens downstream with Coze tags.   
+- JSON tags have to be correct on Coz types, e.g. `Alg` vs `alg`
+	- Burdens downstream with Coz tags.   
 - Pollutes 3rd party structs
 
  By embedding 3rd party structs in Pay, these problems are avoided.  

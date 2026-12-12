@@ -5,23 +5,23 @@ Rationale:
   - `dig` in favor of `msgd`
  - if `msgd` was ever needed, we'd favor a three letter label, `mdg`.  
  - `czd` should be used over `sigd`
- - Leave `mdg` and `sigd` up to applications, doesn't need to be in Coze spec.
- - Should be considered in wider discussion: https://github.com/Cyphrme/CozeX/issues/2
+ - Leave `mdg` and `sigd` up to applications, doesn't need to be in Coz spec.
+ - Should be considered in wider discussion: https://github.com/Cyphrme/CozX/issues/2
 
 
 
 ## Original proposal:
 -------------------------------
-Adding three more fields to Coze:
+Adding three more fields to Coz:
 
 
 `msg`: utf-8 encoded text.  
 `msgd`: base64 encoded digest of a message.  (May be used alone and not with `msgd`)
 `sigd`: digest of a signature.  Allows future crypto to keep small sizes when transmitting proof of signature. 
 
-`msg`, `msgd`, and `sigd` can be implemented in Coze Standard.  While msg and
+`msg`, `msgd`, and `sigd` can be implemented in Coz Standard.  While msg and
 msgd are conveniences, `sigd` is relevant for post-quantum and will eventually
-belong in Coze Core if not implemented immediately in Coze Core.  
+belong in Coz Core if not implemented immediately in Coz Core.  
 
 For now, `czd` can be to be used in place of `sigd`.
 
@@ -36,7 +36,7 @@ omitted `msg`.
 
 ```json
 cyphr.me:
-{"pay":{"msgd":"2Nw_gaosyBHwWvSmIOyKzd3UOLdC-Koog8BAakYv3tI","alg":"ES256","iat":1678306319,"tmb":"9PcBWntvjAktwfiPp8WxgOyQOwc1h6Lo1UnB_gkWXKk","typ":"cyphr.me/tweet/sign"},"sig":"Ep6jR8bWPUWD7RfYC-XkG1nnaP2VgBMr1NCP3d9D8uxvmTvdqLNrNkCQ-zfMr9pN6gdtUYmfL5uaY4jglxt4gw"}
+{"pay":{"msgd":"2Nw_gaosyBHwWvSmIOyKzd3UOLdC-Koog8BAakYv3tI","alg":"ES256","now":1678306319,"tmb":"9PcBWntvjAktwfiPp8WxgOyQOwc1h6Lo1UnB_gkWXKk","typ":"cyphr.me/tweet/sign"},"sig":"Ep6jR8bWPUWD7RfYC-XkG1nnaP2VgBMr1NCP3d9D8uxvmTvdqLNrNkCQ-zfMr9pN6gdtUYmfL5uaY4jglxt4gw"}
 ```
 
 So then on Twitter you can sign any tweet/series of tweets you make. That

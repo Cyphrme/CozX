@@ -1,8 +1,8 @@
 # base64: Support base64 encoded values.
 
-## Problem: Hex Coze messages are longer than JWT
+## Problem: Hex Coz messages are longer than JWT
 
-Coze messages are larger than they would be with base64 values. Coze messages
+Coz messages are larger than they would be with base64 values. Coz messages
 can be (much) smaller than JWTs if base64 encoded.  
 
 For example, when compactified the following is 298 characters.  
@@ -10,7 +10,7 @@ For example, when compactified the following is 298 characters.
 {
 "pay": {
  "alg": "ES256",
- "iat": 1623132000,
+ "now": 1623132000,
  "msg": "Coze Rocks",
  "tmb": "0148F4CD9093C9CBE3E8BF78D3E6C9B824F11DD2F29E2B1A630DD1CE1E176CDD",
  "typ": "cyphr.me/msg/create"
@@ -25,17 +25,17 @@ A comparable JWT is smaller at 280 characters.
 eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJtc2ciOiJDb3plIFJvY2tzIiwiaWF0IjoxNjI3NTE4MDAwLCJ0bWIiOiJyYkxYM1NzV0xXQkpvSXFNUENOVUZ1VURScFZVX28tMFNERms4WWxURXU4IiwidHlwIjoiY3lwaHIubWUvbXNnL2NyZWF0ZSJ9.7uLr31zS5_I-UeJWj4Olrufu9C7sr2-2DB4dDyKY4yf3g6Jr30JSLS3wfyMEWUbW1OVAzsB1wYhaWbUz0VWtGA
 ```
 
-Although 19 more characters or about 6% larger isn't bad, we'd like Coze to
+Although 19 more characters or about 6% larger isn't bad, we'd like Coz to
 simply be better.  
 
-Coze would be smaller if base64 was used.  The following is 235 characters, 45
+Coz would be smaller if base64 was used.  The following is 235 characters, 45
 characters and 16% smaller than a comparable JWT.    
 
 ```json
 {
 "pay": {
  "alg": "ES256",
- "iat": 1623132000,
+ "now": 1623132000,
  "msg": "Coze Rocks",
  "tmb": "AUj0zZCTycvj6L940-bJuCTxHdLynisaYw3Rzh4XbN0",
  "typ": "cyphr.me/msg/create"
@@ -55,9 +55,9 @@ For example, for alg: "ES256", "tmb" is 64 in Hex and 43 in base64.
 
 - The Hex `tmb`, `cad`, `czd`, and `sig` are not directly encodable to base64
   since they would be computed with different encoding.  The base64 `tmb`
-  would need to be digest of the base64 representation of Coze key.  
+  would need to be digest of the base64 representation of Coz key.  
 
-	The key components `d`, `x`, and `y` are directly encodable to base64.  
+	The key components `prv` and `pub` are directly encodable to base64.  
 
 ### Solutions
 1. Sign, verify, and generate values like `cad` and `tmb` using the Hex form and
@@ -109,11 +109,11 @@ Minor:
 - Added complexity
 - Design would be easier with a signifier for base.  
 
-From a Coze design perspective:
-- Coze isn't support to be super efficient, it's suppose to be human readable
+From a Coz design perspective:
+- Coz isn't support to be super efficient, it's suppose to be human readable
   firstly and reasonably efficient secondly.  
-- A more efficient version of Coze would just be a binary standard and not JSON.  
-- At rest we store as bytes.  So transport and "raw" unparsed Coze is the only
+- A more efficient version of Coz would just be a binary standard and not JSON.  
+- At rest we store as bytes.  So transport and "raw" unparsed Coz is the only
 place this is relevant.  
 
 
@@ -131,7 +131,7 @@ base64 `_w` based on length.  All other longer values are discernable:  the
 Hex `FF01` converts to base64`_wE`.
 
 This situation is considered unlikely and is considered to be an acceptable
-cost.  Since Coze specifies that values are always padded, if this ever was a
+cost.  Since Coz specifies that values are always padded, if this ever was a
 problem, padding to two bytes would be suggested, e.g. the Hex "00FF" converts
 to base64 "AP8".
 
@@ -146,16 +146,16 @@ Why is canonical encoding important?  The b64ut strings `hOk` and `hOl` may
 decode to the same byte string (Hex `84E9`), even though they are different
 UTF-8 values.  For the Hex value `84E9`, `hOk` is the strict encoding. 
 
-In order to prohibit malleability, it is required that Coze implementations
-reject non-canonical encoding for Coze fields and use strict base64 values.  
+In order to prohibit malleability, it is required that Coz implementations
+reject non-canonical encoding for Coz fields and use strict base64 values.  
 
-See the Github issue: https://github.com/Cyphrme/Coze/issues/18
+See the Github issue: https://github.com/Cyphrme/Coz/issues/18
 
 
 ## Consideration for mixed encoding
 Mixed encoding should be unsupported and should result in an error. This is
 simpler to implement.  All relevant lengths can be checked and if any do not
-match any operation should error.  All standard Coze messages and keys should
+match any operation should error.  All standard Coz messages and keys should
 have an encoded payload, such as "tmb", to perform the switching over.  
 
 Alternatively, each string's length would need to be checked individually or
@@ -194,7 +194,7 @@ valid in JOSE.
   "typ": "JWT"
 }.{
   "msg": "Coze Rocks",
-  "iat": 1623132000,
+  "now": 1623132000,
   "tmb": "rbLX3SsWLWBJoIqMPCNUFuUDRpVU_o-0SDFk8YlTEu8",
   "typ": "cyphr.me/msg/create"
 }.7uLr31zS5_I-UeJWj4Olrufu9C7sr2-2DB4dDyKY4yf3g6Jr30JSLS3wfyMEWUbW1OVAzsB1wYhaWbUz0VWtGA
