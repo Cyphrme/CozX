@@ -247,7 +247,7 @@ as Python, Rust, and PHP.
 We're planning future posts comparing to Coz other specifications (ssh, SSHSIG,
 signify, pgp, PEM, the rest of JOSE (JWK, JWS) PASETO, PASERK, Bitcoin,
 Ethereum), but until then see the
-[coze_vs.md](https://github.com/Cyphrme/CozX/blob/master/coze_vs.md) document.  
+[coz_vs.md](https://github.com/Cyphrme/CozX/blob/master/coz_vs.md) document.  
 
 We hope you enjoy Coz!
 
